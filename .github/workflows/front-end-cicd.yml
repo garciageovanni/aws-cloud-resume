@@ -8,11 +8,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     
-    # Define your variables here for easy management
-    env:
-      AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-      SOURCE_DIR: 'AWS Cloud' # Change 'website' if your files are in a different folder
-
     steps:
       - uses: actions/checkout@v2
 
@@ -24,5 +19,6 @@ jobs:
           aws-region: us-east-1
 
       - name: Sync files to S3
-        # Uses the variables defined in the env block above
-        run: aws s3 sync ./$SOURCE_DIR s3://$AWS_S3_BUCKET --delete
+        env:
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+        run: aws s3 sync "./AWS Cloud" s3://$AWS_S3_BUCKET --delete
